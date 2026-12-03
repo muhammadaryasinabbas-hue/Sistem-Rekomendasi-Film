@@ -15,7 +15,7 @@ if ($_SESSION['role'] !== 'admin') {
     exit;
 }
 
-//testing
+//cobain
 
 // Pastikan kolom poster_image & tabel engine_logs tersedia di database
 $colCheck = mysqli_query($conn, "SHOW COLUMNS FROM movies LIKE 'poster_image'");
