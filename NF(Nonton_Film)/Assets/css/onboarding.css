@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #0B0D12;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(229, 9, 20, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08), transparent 45%);
+    color: #F8FAFC;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Brand */
+.navbar-brand {
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand a.logo {
+    color: #E50914;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.user-greeting {
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.user-greeting strong {
+    color: #F8FAFC;
+}
+
+/* Center Modal Container */
+.onboarding-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.onboarding-card {
+    background-color: #161A23;
+    border: 1px solid #262C3A;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 620px;
+    padding: 40px 36px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    text-align: center;
+}
+
+.onboarding-card h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 10px;
+}
+
+.onboarding-card p.subtitle {
+    font-size: 14px;
+    color: #94A3B8;
+    line-height: 1.5;
+    max-width: 440px;
+    margin: 0 auto 24px auto;
+}
+
+/* Counter Indicator */
+.selection-status {
+    display: inline-block;
+    background-color: #0F1219;
+    border: 1px solid #2D3548;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #CBD5E1;
+    margin-bottom: 24px;
+}
+
+.selection-status span {
+    font-weight: 700;
+    color: #10B981;
+}
+
+/* Alert Error */
+.alert-error {
+    background-color: rgba(229, 9, 20, 0.15);
+    border: 1px solid rgba(229, 9, 20, 0.45);
+    color: #FCA5A5;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Genre Chips Grid (3 Kolom sesuai Mockup) */
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.genre-item {
+    position: relative;
+}
+
+.genre-item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.genre-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 16px;
+    background-color: #0F1219;
+    border: 1px solid #2D3548;
+    border-radius: 999px;
+    color: #E2E8F0;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.genre-pill:hover {
+    border-color: #64748B;
+    background-color: #1C222E;
+}
+
+.genre-pill .icon-symbol {
+    font-size: 15px;
+    font-weight: 700;
+    color: #94A3B8;
+    transition: color 0.2s ease;
+}
+
+/* State Terpilih (Crimson Red Accent) */
+.genre-item input[type="checkbox"]:checked + .genre-pill {
+    background-color: #E50914;
+    border-color: #E50914;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.35);
+}
+
+.genre-item input[type="checkbox"]:checked + .genre-pill .icon-symbol {
+    color: #FFFFFF;
+}
+
+/* Action Buttons */
+.action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-continue {
+    padding: 13px 28px;
+    background-color: #E50914;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn-continue:hover:not(:disabled) {
+    background-color: #C80711;
+}
+
+.btn-continue:disabled {
+    background-color: #333B4D;
+    color: #94A3B8;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.btn-skip {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 10px 14px;
+    transition: color 0.2s;
+}
+
+.btn-skip:hover {
+    color: #F8FAFC;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .navbar-brand {
+        padding: 20px 24px;
+    }
+    .onboarding-card {
+        padding: 28px 20px;
+    }
+    .genre-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .action-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .btn-continue {
+        width: 100%;
+    }
+}

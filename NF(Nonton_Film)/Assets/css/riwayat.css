@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #0B0D12;
+    color: #F8FAFC;
+    min-height: 100vh;
+}
+
+/* Top Navigation Bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 13, 18, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1E2433;
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.brand-logo {
+    color: #E50914;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #F8FAFC;
+    font-weight: 600;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #CBD5E1;
+}
+
+.btn-logout {
+    padding: 7px 14px;
+    background-color: #1E2433;
+    border: 1px solid #2E364B;
+    border-radius: 6px;
+    color: #F8FAFC;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #E50914;
+    border-color: #E50914;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 32px 48px 64px 48px;
+}
+
+/* Toast Notification */
+.toast-notice {
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6EE7B7;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* Ringkasan Profil Preferensi Konten (SRS 3.1) */
+.profile-summary-card {
+    background-color: #161A23;
+    border: 1px solid #262C3A;
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin-bottom: 34px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F8FAFC;
+}
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cbf-tag {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.btn-edit-genre {
+    background-color: #0F1219;
+    border: 1px solid #2D3548;
+    color: #E2E8F0;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.btn-edit-genre:hover {
+    border-color: #E50914;
+    background-color: rgba(229, 9, 20, 0.12);
+}
+
+.genre-bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.genre-bar-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.genre-bar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E2E8F0;
+}
+
+.genre-bar-label span.pct {
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+.bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #0F1219;
+    border: 1px solid #222836;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #E50914, #F43F5E);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+/* Tab Navigation (Riwayat Tontonan | Film Disukai | Watchlist) */
+.tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid #1E2433;
+    margin-bottom: 26px;
+}
+
+.tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #94A3B8;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-link:hover {
+    color: #F8FAFC;
+}
+
+.tab-link.active {
+    color: #FFFFFF;
+    font-weight: 700;
+    border-bottom-color: #E50914;
+}
+
+.tab-count {
+    background-color: #1E2433;
+    color: #CBD5E1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.tab-link.active .tab-count {
+    background-color: rgba(229, 9, 20, 0.2);
+    color: #FCA5A5;
+}
+
+/* Movie Cards Grid (5 Kolom sesuai Mockup) */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.movie-card {
+    background-color: #161A23;
+    border: 1px solid #222836;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    border-color: #3B465E;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.card-poster-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.poster-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Tema Visual Poster Konsisten */
+.theme-space       { background: linear-gradient(160deg, #0F2027, #203A43, #2C5364); }
+.theme-orbit       { background: linear-gradient(160deg, #141E30, #243B55); }
+.theme-time        { background: linear-gradient(160deg, #1F1C2C, #534B73); }
+.theme-cyber       { background: linear-gradient(160deg, #09203F, #134E5E); }
+.theme-city        { background: linear-gradient(160deg, #2B1E38, #4A2C40); }
+.theme-arctic      { background: linear-gradient(160deg, #1C3144, #3E6990); }
+.theme-station     { background: linear-gradient(160deg, #16222A, #3A6073); }
+.theme-quantum     { background: linear-gradient(160deg, #200122, #6F0000); }
+.theme-horror      { background: linear-gradient(160deg, #1A0B0E, #3D141C); }
+.theme-comedy      { background: linear-gradient(160deg, #2C2511, #5C4B1C); }
+.theme-animation   { background: linear-gradient(160deg, #132A3E, #1D5B79); }
+.theme-documentary { background: linear-gradient(160deg, #132A1E, #244F38); }
+
+.poster-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.status-pill {
+    background: rgba(11, 13, 18, 0.78);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.status-pill.done {
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.poster-year {
+    background: rgba(11, 13, 18, 0.75);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #CBD5E1;
+    margin-left: auto;
+}
+
+.poster-center-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.badge-match {
+    background-color: #10B981;
+    color: #042F1E;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Progress Bar Tontonan pada Kartu */
+.watch-progress-bar {
+    width: 100%;
+    height: 4px;
+    background-color: #0F1219;
+}
+
+.watch-progress-fill {
+    height: 100%;
+    background-color: #E50914;
+}
+
+.card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #F8FAFC;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-title:hover {
+    color: #E50914;
+}
+
+.card-genre {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.card-footer-action {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #1E2433;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.log-date {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.btn-remove-item {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-remove-item:hover {
+    color: #FCA5A5;
+    text-decoration: underline;
+}
+
+/* Empty State */
+.empty-state-box {
+    background-color: #161A23;
+    border: 1px dashed #2D3548;
+    border-radius: 14px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-state-box h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 8px;
+}
+
+.empty-state-box p {
+    font-size: 14px;
+    color: #94A3B8;
+    margin-bottom: 20px;
+}
+
+.btn-explore {
+    display: inline-block;
+    background-color: #E50914;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-explore:hover {
+    background-color: #C80711;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 14px 20px;
+    }
+    .nav-links {
+        display: none;
+    }
+    .main-container {
+        padding: 20px;
+    }
+    .genre-bar-row {
+        grid-template-columns: 120px 1fr;
+    }
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}

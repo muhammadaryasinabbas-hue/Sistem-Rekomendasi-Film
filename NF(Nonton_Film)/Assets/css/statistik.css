@@ -1,0 +1,140 @@
+/* Section Card Container */
+.analytics-card {
+    background-color: #161A23;
+    border: 1px solid #222836;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+
+.analytics-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.analytics-card-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #F8FAFC;
+}
+
+.analytics-subtitle {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+/* Vertical Bar Chart: Distribusi Rekomendasi per Genre */
+.chart-container {
+    position: relative;
+    height: 250px;
+    padding: 20px 16px 8px 16px;
+    background-color: #11151D;
+    border: 1px solid #1E2433;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 18px;
+    background-image: repeating-linear-gradient(
+        to top,
+        #1E2433 0px,
+        #1E2433 1px,
+        transparent 1px,
+        transparent 48px
+    );
+}
+
+.bar-column {
+    flex: 1;
+    max-width: 96px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.bar-value-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #CBD5E1;
+}
+
+.bar-rect {
+    width: 100%;
+    min-height: 14px;
+    border-radius: 6px 6px 2px 2px;
+    transition: height 0.45s ease, filter 0.2s ease;
+}
+
+.bar-rect:hover {
+    filter: brightness(1.15);
+}
+
+.bar-rect.crimson {
+    background: linear-gradient(180deg, #F43F5E 0%, #E50914 100%);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.28);
+}
+
+.bar-rect.emerald {
+    background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+}
+
+.bar-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #E2E8F0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Engine Schedule Info Strip (NFR-05 & NFR-19) */
+.engine-info-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #11151D;
+    border: 1px solid #1E2433;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.engine-info-strip strong {
+    color: #E2E8F0;
+}
+
+.cache-badge {
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.cache-badge.warn {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+}
+
+@media (max-width: 768px) {
+    .chart-container {
+        gap: 10px;
+        padding: 16px 8px 8px 8px;
+    }
+    .bar-label {
+        font-size: 11px;
+    }
+}
